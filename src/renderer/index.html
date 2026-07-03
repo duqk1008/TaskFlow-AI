@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      CSP for Electron renderer:
+      - default-src 'self' file: data:  → allow file:// protocol (production) and data: URIs
+      - script-src 'self' 'unsafe-inline' 'unsafe-eval' → Vite inline scripts + Ant Design
+      - style-src 'self' 'unsafe-inline' → Ant Design dynamic styles
+      - font-src 'self' data: → icon fonts (Ant Design icons use data: URIs)
+      - img-src 'self' data: blob: → images
+      - connect-src 'self' → IPC/fetch
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self';"
+    />
+    <title>TaskFlow - 项目任务管理器</title>
+    <style>
+      /* Prevent FOUC (Flash of Unstyled Content) */
+      body { margin: 0; background: #f0f2f5; }
+      #root { height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

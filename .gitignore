@@ -1,0 +1,31 @@
+node_modules/
+dist/
+out/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
+
+# Python virtual env
+.venv/
+venv/
+
+# Build scripts
+do-package.bat
+build-package.bat
+build-package.ps1
+一键打包.bat
+启动TaskFlow-AI.bat
+启动TaskFlow.bat
+
+# Others
+outputs/
+memory/
+proxy_port.txt
+ai.service.js
+MAC-BUILD-GUIDE.md
+*.bat

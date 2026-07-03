@@ -1,0 +1,73 @@
+{
+  "name": "TaskFlow-AI",
+  "version": "2.0.0",
+  "description": "TaskFlow-AI - 智能任务管理工具",
+  "author": "duqk <411933120@qq.com>",
+  "license": "MIT",
+  "main": "dist/main/main/index.js",
+  "scripts": {
+    "dev": "concurrently -n main,renderer,electron \"pnpm dev:main\" \"pnpm dev:renderer\" \"pnpm dev:electron\"",
+    "dev:renderer": "vite --config vite.renderer.config.ts",
+    "dev:main": "tsc -p tsconfig.main.json --watch --preserveWatchOutput",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development TASKFLOW_MIMO_KEY=tp-cmwsvp5rlgqu9z7g0lpo7wtmxz4cf1vdtgh1gxrpqxbvyu12 electron .",
+    "build": "pnpm build:main && pnpm build:renderer",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build --config vite.renderer.config.ts",
+    "package": "pnpm build && node scripts/fix-symlinks.mjs && electron-builder --win --config electron-builder.yml",
+    "package:mac": "pnpm build && electron-builder --mac --config electron-builder.yml",
+    "package:mac:x64": "pnpm build && electron-builder --mac --x64 --config electron-builder.yml",
+    "package:dir": "pnpm build && node scripts/fix-symlinks.mjs && electron-builder --win --dir --config electron-builder.yml",
+    "fix-symlinks": "node scripts/fix-symlinks.mjs",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.4.0",
+    "antd": "^5.21.0",
+    "bcryptjs": "^2.4.3",
+    "dayjs": "^1.11.12",
+    "echarts": "^5.5.1",
+    "echarts-for-react": "^3.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0",
+    "sql.js": "^1.11.0",
+    "uuid": "^10.0.0",
+    "xlsx": "^0.18.5",
+    "zustand": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.5.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/uuid": "^10.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "31.3.1",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.28.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.35.0",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2",
+    "vitest": "^2.0.5",
+    "wait-on": "^7.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  }
+}

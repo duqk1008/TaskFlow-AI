@@ -1,0 +1,1492 @@
+/* ============================================
+   TaskFlow — Global Styles (v2.0 Dark Mode)
+   ============================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  font-size: 14px;
+  color: var(--text-primary, #1f1f1f);
+  background-color: var(--bg-body, #f0f2f5);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root { height: 100%; }
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.5); }
+
+/* ============================================
+   CSS Variables — Light / Dark
+   ============================================ */
+:root {
+  /* ✦ Core palette */
+  --bg-body: #f0f2f5;
+  --bg-card: #ffffff;
+  --bg-header: #ffffff;
+  --bg-sider: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: #f5f5f5;
+  --bg-table-header: #fafafa;
+  --border-color: rgba(0,0,0,0.06);
+  --border-color-strong: #d9d9d9;
+  --text-primary: #1f1f1f;
+  --text-secondary: #8c8c8c;
+  --text-tertiary: #bfbfbf;
+  --shadow-card: 0 1px 2px 0 rgba(0,0,0,0.03), 0 1px 6px -1px rgba(0,0,0,0.02);
+  --shadow-card-hover: 0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.05);
+  --menu-selected-bg: #e6f4ff;
+  --tag-bg: #fafafa;
+
+  /* ✦ Acrylic / Glassmorphism — 亚克力半透明 */
+  --acrylic-bg: rgba(255, 255, 255, 0.78);
+  --acrylic-bg-solid: #ffffff;
+  --acrylic-border: rgba(255, 255, 255, 0.18);
+  --acrylic-blur: 20px;
+  --glass-edge: inset 0 1px 0 rgba(255,255,255,0.75);
+
+  /* ✦ Deep Shadows — 深度阴影 */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-glow: 0 0 20px rgba(22,119,255,0.12);
+
+  /* ✦ Animations — 流畅动效 */
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.0, 0, 0.2, 1);
+  --transition-fast: 0.15s var(--ease-out);
+  --transition-base: 0.25s var(--ease-out);
+  --transition-slow: 0.35s var(--ease-out);
+
+  /* ✦ Mixed Corners — 直角与圆角并存 */
+  --radius-sm: 2px;    /* near-square for cards */
+  --radius-md: 8px;    /* buttons, inputs */
+  --radius-lg: 12px;   /* larger panels */
+  --radius-xl: 16px;   /* modals, drawers */
+
+  /* ✦ Body Gradient — 背景渐变 */
+  --bg-gradient: linear-gradient(135deg, #f0f2f5 0%, #e4e9f0 50%, #f5f5f5 100%);
+}
+
+[data-theme="dark"] {
+  /* ✦ Core palette */
+  --bg-body: #141414;
+  --bg-card: #1f1f1f;
+  --bg-header: #1f1f1f;
+  --bg-sider: #1f1f1f;
+  --bg-input: #2a2a2a;
+  --bg-hover: #2a2a2a;
+  --bg-table-header: #2a2a2a;
+  --border-color: rgba(255,255,255,0.08);
+  --border-color-strong: #434343;
+  --text-primary: #e8e8e8;
+  --text-secondary: #a0a0a0;
+  --text-tertiary: #666;
+  --shadow-card: 0 1px 2px 0 rgba(255,255,255,0.02);
+  --shadow-card-hover: 0 6px 16px 0 rgba(0,0,0,0.3);
+  --menu-selected-bg: #111d2c;
+  --tag-bg: #2a2a2a;
+
+  /* ✦ Acrylic / Glassmorphism */
+  --acrylic-bg: rgba(31, 31, 31, 0.82);
+  --acrylic-bg-solid: #1f1f1f;
+  --acrylic-border: rgba(255, 255, 255, 0.06);
+  --glass-edge: inset 0 1px 0 rgba(255,255,255,0.06);
+
+  /* ✦ Deep Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 20px rgba(22,119,255,0.08);
+
+  /* ✦ Body Gradient */
+  --bg-gradient: linear-gradient(135deg, #141414 0%, #1a1a1a 50%, #121212 100%);
+}
+
+/* Selection */
+::selection { background-color: #1677ff; color: #fff; }
+
+/* ============================================
+   Layout overrides  — 清晰层级
+   ============================================ */
+.ant-layout {
+  background: var(--bg-body) !important;
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+}
+.ant-layout-sider {
+  background: var(--acrylic-bg) !important;
+  backdrop-filter: blur(var(--acrylic-blur, 20px));
+  -webkit-backdrop-filter: blur(var(--acrylic-blur, 20px));
+  border-right: 1px solid var(--acrylic-border) !important;
+  box-shadow: var(--shadow-lg);
+  z-index: 10;
+}
+.ant-layout-content {
+  background: transparent !important;
+}
+
+/* ============================================
+   Cards — 亚克力半透明 · 深度阴影 · 光线高亮
+   ============================================ */
+.ant-card {
+  border-radius: var(--radius-sm, 2px) !important;
+  background: var(--acrylic-bg) !important;
+  backdrop-filter: blur(var(--acrylic-blur, 20px));
+  -webkit-backdrop-filter: blur(var(--acrylic-blur, 20px));
+  border-color: var(--acrylic-border) !important;
+  box-shadow: var(--shadow-md) !important;
+  position: relative;
+  transition: box-shadow var(--transition-base, 0.25s ease), transform var(--transition-base, 0.25s ease);
+  overflow: hidden;
+}
+/* 光线高亮 — top edge highlight */
+.ant-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--glass-edge);
+  pointer-events: none;
+  z-index: 1;
+}
+.ant-card-hoverable:hover {
+  box-shadow: var(--shadow-lg) !important;
+  transform: translateY(-2px);
+}
+.ant-card-head {
+  border-bottom-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  min-height: 44px;
+}
+.ant-card-head-title {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+.ant-card-extra { color: var(--text-secondary) !important; }
+.ant-card-body {
+  position: relative;
+  z-index: 0;
+}
+
+/* ============================================
+   Table — 清晰层级
+   ============================================ */
+.ant-table {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+.ant-table-wrapper .ant-table-thead > tr > th {
+  background: var(--bg-table-header) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  border-bottom-color: var(--border-color) !important;
+}
+.ant-table-tbody > tr > td {
+  border-bottom-color: var(--border-color) !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  padding: 10px 12px !important;
+  transition: background var(--transition-fast) !important;
+}
+.ant-table-thead > tr > th {
+  padding: 10px 12px !important;
+}
+.ant-table-tbody > tr:hover > td {
+  background: rgba(22,119,255,0.04) !important;
+}
+.ant-table-tbody > tr.ant-table-row-selected > td {
+  background: var(--menu-selected-bg) !important;
+}
+.ant-pagination { color: var(--text-secondary) !important; }
+.ant-pagination-item { background: var(--acrylic-bg) !important; border-color: var(--border-color) !important; border-radius: var(--radius-sm, 2px) !important; }
+.ant-pagination-item a { color: var(--text-primary) !important; }
+.ant-pagination-item-active { border-color: #1677ff !important; box-shadow: 0 0 0 1px #1677ff; }
+.ant-pagination-item-active a { color: #1677ff !important; }
+
+/* ============================================
+   Input / Select / DatePicker / InputNumber — 圆角
+   ============================================ */
+.ant-input, .ant-input-affix-wrapper, .ant-input-number, .ant-picker,
+.ant-select-selector, .ant-input-number-input, .ant-picker-input input {
+  background: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color-strong) !important;
+  border-radius: var(--radius-md, 8px) !important;
+  transition: all var(--transition-fast) !important;
+}
+.ant-input::placeholder, .ant-picker-input input::placeholder {
+  color: var(--text-tertiary) !important;
+}
+.ant-input-affix-wrapper {
+  border-radius: var(--radius-md, 8px) !important;
+}
+.ant-input-affix-wrapper .ant-input { background: transparent !important; }
+.ant-select-dropdown, .ant-picker-dropdown, .ant-dropdown-menu {
+  background: var(--acrylic-bg) !important;
+  backdrop-filter: blur(var(--acrylic-blur, 20px));
+  -webkit-backdrop-filter: blur(var(--acrylic-blur, 20px));
+  border-color: var(--acrylic-border) !important;
+  border-radius: var(--radius-md, 8px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.ant-select-item, .ant-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  border-radius: 4px !important;
+}
+.ant-select-item-option-selected { background: var(--menu-selected-bg) !important; }
+.ant-select-item-option-active { background: var(--bg-hover) !important; }
+.ant-input:focus, .ant-input-affix-wrapper-focused {
+  box-shadow: 0 0 0 2px rgba(22,119,255,0.1) !important;
+}
+
+/* ============================================
+   Button — 圆角控件（与直边卡形成对比）
+   ============================================ */
+.ant-btn {
+  border-radius: var(--radius-md, 8px) !important;
+  transition: all var(--transition-fast) !important;
+}
+.ant-btn-default {
+  background: var(--acrylic-bg) !important;
+  border-color: var(--border-color-strong) !important;
+  color: var(--text-primary) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.ant-btn-default:hover {
+  color: #1677ff !important;
+  border-color: #1677ff !important;
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+.ant-btn-primary {
+  box-shadow: 0 2px 8px rgba(22,119,255,0.25);
+  transition: all var(--transition-fast) !important;
+}
+.ant-btn-primary:hover {
+  box-shadow: 0 4px 16px rgba(22,119,255,0.35);
+  transform: translateY(-1px);
+}
+.ant-btn-link { color: #1677ff; }
+.ant-btn-text { color: var(--text-primary); }
+.ant-btn-text:hover { background: var(--bg-hover) !important; }
+
+/* ============================================
+   Menu — 流畅动效 · 清晰层级
+   ============================================ */
+.ant-menu {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border-right: 0 !important;
+}
+.ant-menu-item {
+  border-radius: var(--radius-sm, 2px) !important;
+  margin: 2px 8px !important;
+  color: var(--text-primary) !important;
+  transition: all var(--transition-fast) !important;
+}
+.ant-menu-item:hover {
+  color: #1677ff !important;
+  background: rgba(22,119,255,0.06) !important;
+}
+.ant-menu-item-selected {
+  background: var(--menu-selected-bg) !important;
+  font-weight: 500 !important;
+  color: #1677ff !important;
+  box-shadow: inset 3px 0 0 #1677ff;
+}
+.ant-menu-item-divider { border-color: var(--border-color) !important; }
+.ant-menu-submenu-title { color: var(--text-primary) !important; }
+.ant-menu-submenu-title:hover { color: #1677ff !important; }
+.ant-menu-inline .ant-menu-sub { background: transparent !important; }
+
+/* ============================================
+   Modal / Drawer — 亚克力半透明弹层
+   ============================================ */
+.ant-modal-content, .ant-drawer-content {
+  background: var(--acrylic-bg) !important;
+  backdrop-filter: blur(calc(var(--acrylic-blur, 20px) + 4px));
+  -webkit-backdrop-filter: blur(calc(var(--acrylic-blur, 20px) + 4px));
+  border: 1px solid var(--acrylic-border) !important;
+  box-shadow: var(--shadow-xl) !important;
+  border-radius: var(--radius-lg, 12px) !important;
+}
+.ant-modal-header, .ant-drawer-header {
+  background: transparent !important;
+  border-bottom-color: var(--border-color) !important;
+}
+.ant-modal-title, .ant-drawer-title {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+.ant-modal-close, .ant-drawer-close { color: var(--text-secondary) !important; }
+.ant-modal-body, .ant-drawer-body { color: var(--text-primary) !important; }
+.ant-modal-footer {
+  border-top-color: var(--border-color) !important;
+  background: transparent !important;
+}
+.ant-drawer-content-wrapper {
+  box-shadow: var(--shadow-xl) !important;
+}
+.ant-drawer-body { background: transparent !important; }
+
+/* ============================================
+   Form / Descriptions / Timeline / Tabs
+   ============================================ */
+.ant-form-item-label > label { color: var(--text-primary) !important; }
+.ant-descriptions-item-label { color: var(--text-secondary) !important; background: var(--bg-table-header) !important; }
+.ant-descriptions-item-content { color: var(--text-primary) !important; background: transparent !important; }
+.ant-descriptions-bordered .ant-descriptions-item-label,
+.ant-descriptions-bordered .ant-descriptions-item-content {
+  border-color: var(--border-color) !important;
+}
+.ant-tabs { color: var(--text-primary) !important; }
+.ant-tabs-tab {
+  color: var(--text-secondary) !important;
+  transition: all var(--transition-fast) !important;
+}
+.ant-tabs-tab:hover { color: #1677ff !important; }
+.ant-tabs-tab-active .ant-tabs-tab-btn { color: #1677ff !important; font-weight: 500; }
+.ant-tabs-ink-bar { background: #1677ff !important; border-radius: 2px; }
+.ant-tabs-nav::before { border-bottom-color: var(--border-color) !important; }
+.ant-timeline-item-head { background: transparent; }
+.ant-timeline-item-tail { border-color: var(--border-color) !important; }
+
+/* ============================================
+   Tag / Badge / Tooltip / Popover / Alert
+   ============================================ */
+.ant-tag { border-radius: 4px !important; border-color: var(--border-color) !important; }
+.ant-tag-default { background: var(--tag-bg) !important; color: var(--text-primary) !important; }
+.ant-popover-inner {
+  background: var(--acrylic-bg) !important;
+  backdrop-filter: blur(calc(var(--acrylic-blur, 20px) + 4px));
+  -webkit-backdrop-filter: blur(calc(var(--acrylic-blur, 20px) + 4px));
+  border: 1px solid var(--acrylic-border) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-radius: var(--radius-md, 8px) !important;
+}
+.ant-popover-arrow::before { background: var(--acrylic-bg-solid) !important; }
+.ant-alert-info { background: var(--bg-hover) !important; border-color: #1677ff33 !important; border-radius: var(--radius-md, 8px) !important; }
+.ant-alert-message { color: var(--text-primary) !important; }
+.ant-spin-dot-item { background-color: #1677ff; }
+.ant-empty-description { color: var(--text-secondary) !important; }
+.ant-result-title, .ant-result-subtitle { color: var(--text-primary) !important; }
+.ant-divider { border-color: var(--border-color) !important; }
+.ant-statistic-title { color: var(--text-secondary) !important; }
+.ant-statistic-content { color: var(--text-primary) !important; }
+.ant-typography { color: var(--text-primary) !important; }
+.ant-typography-secondary { color: var(--text-secondary) !important; }
+h1, h2, h3, h4, h5, h6, .ant-typography h4 { color: var(--text-primary) !important; }
+
+/* ============================================
+   Segmented / Progress
+   ============================================ */
+.ant-segmented {
+  background: var(--bg-hover) !important;
+  border-radius: var(--radius-md, 8px) !important;
+}
+.ant-segmented-item { color: var(--text-secondary) !important; }
+.ant-segmented-item-selected {
+  background: var(--acrylic-bg) !important;
+  color: #1677ff !important;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================
+   Spin
+   ============================================ */
+.ant-spin-container::after { background: transparent !important; }
+
+/* ============================================
+   Responsive table
+   ============================================ */
+.ant-table-wrapper { border-radius: 8px !important; overflow: hidden; }
+
+/* ============================================
+   Utility
+   ============================================ */
+.text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Selection background */
+[data-theme="dark"] ::selection {
+  background-color: #1677ff88;
+  color: #fff;
+}
+
+/* ============================================
+   Kanban Board — FlowUs-inspired Styles
+   ============================================ */
+
+.kanban-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---- Toolbar ---- */
+.kanban-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 12px 0;
+  flex-shrink: 0;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-color, #f0f0f0);
+  margin-bottom: 12px;
+}
+
+.kanban-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kanban-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- Loading / Error ---- */
+.kanban-loading,
+.kanban-error {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-secondary, #8c8c8c);
+  min-height: 300px;
+}
+
+/* ---- Board ---- */
+.kanban-board {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0 16px 0;
+  min-height: 0;
+  height: 100%;
+}
+
+/* ---- Column ---- */
+.kanban-column {
+  flex-shrink: 0;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(245, 245, 245, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-sm, 2px);
+  border: 1px solid var(--acrylic-border);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.kanban-column-dragover {
+  border-color: var(--column-accent, #1677ff);
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.08);
+  background: var(--bg-card, #fff);
+}
+
+[data-theme="dark"] .kanban-column {
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+[data-theme="dark"] .kanban-column-dragover {
+  background: rgba(31, 42, 58, 0.9);
+}
+
+/* ---- Column Header ---- */
+.kanban-column-header {
+  padding: 12px 12px 8px 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kanban-column-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #1f1f1f);
+}
+
+.kanban-column-title .ant-badge {
+  margin-left: 2px;
+}
+
+/* ---- Column Body (scrollable card area) ---- */
+.kanban-column-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 8px 8px 8px;
+  min-height: 80px;
+}
+
+.kanban-column-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.kanban-column-empty .ant-empty-image {
+  height: 40px;
+  margin-bottom: 4px;
+}
+
+/* ---- Card (FlowUs-inspired) ---- */
+.kanban-card {
+  display: flex;
+  background: var(--acrylic-bg, #ffffff);
+  border-radius: var(--radius-sm, 2px);
+  margin-bottom: 8px;
+  cursor: grab;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity 0.15s ease;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+  border: 1px solid var(--acrylic-border, rgba(0,0,0,0.04));
+}
+
+.kanban-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), 0 3px 6px rgba(0, 0, 0, 0.04);
+  border-color: rgba(22, 119, 255, 0.15);
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+.kanban-card[data-dragging="true"] {
+  opacity: 0.4;
+  transform: rotate(2deg) scale(0.95);
+}
+
+/* Priority color bar (left edge) */
+.kanban-card-bar {
+  width: 3px;
+  flex-shrink: 0;
+  border-radius: 0;
+}
+
+/* Card body */
+.kanban-card-body {
+  flex: 1;
+  padding: 10px 12px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Title row */
+.kanban-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+.kanban-priority-dot {
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.kanban-card-title-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #1f1f1f);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.kanban-card-demand-code {
+  font-size: 11px;
+  font-family: 'SF Mono', Consolas, monospace;
+  color: var(--text-secondary, #8c8c8c);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tags */
+.kanban-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kanban-card-tag {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 18px;
+  border-radius: 3px;
+  background: var(--tag-bg, #f5f5f5);
+  color: var(--text-secondary, #8c8c8c);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid var(--border-color, rgba(0,0,0,0.06));
+}
+
+[data-theme="dark"] .kanban-card-tag {
+  background: #2a2a2a;
+}
+
+/* Meta row */
+.kanban-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary, #8c8c8c);
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.kanban-card-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.kanban-card-status-tag {
+  display: inline-block;
+  font-size: 10px;
+  line-height: 16px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: #fff;
+  margin-left: auto;
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Column Footer / Quick Add ---- */
+.kanban-column-footer {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color, rgba(0,0,0,0.04));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-tertiary, #bfbfbf);
+  transition: color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+.kanban-column-footer:hover {
+  color: #1677ff;
+  background: var(--bg-card, #fff);
+}
+
+.kanban-quick-add-active {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color, rgba(0,0,0,0.04));
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--bg-card, #fff);
+  border-radius: 0 0 10px 10px;
+}
+
+.kanban-quick-add-input {
+  width: 100%;
+  border: 1px solid var(--border-color-strong, #d9d9d9);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  outline: none;
+  background: var(--bg-input, #fff);
+  color: var(--text-primary, #1f1f1f);
+  transition: border-color 0.2s;
+}
+
+.kanban-quick-add-input:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}
+
+.kanban-quick-add-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/* ---- Detail Drawer ---- */
+.kanban-detail-section {
+  margin-bottom: 16px;
+}
+
+.kanban-detail-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-primary, #1f1f1f);
+}
+
+.kanban-detail-description {
+  background: var(--bg-input, #fafafa);
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--text-primary, #1f1f1f);
+}
+
+/* ---- Responsive: narrower columns on small screens ---- */
+@media (max-width: 1200px) {
+  .kanban-column { width: 240px; }
+}
+
+@media (max-width: 900px) {
+  .kanban-column { width: 220px; }
+}
+
+/* ============================================
+   ✨ 交互强化 — Micro-interactions v2.0
+   ============================================ */
+
+/* ——— Keyframes ——— */
+@keyframes tf-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tf-fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tf-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes tf-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes tf-pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(22,119,255,0.3); }
+  70%  { box-shadow: 0 0 0 8px rgba(22,119,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(22,119,255,0); }
+}
+
+@keyframes tf-check-pop {
+  0%   { transform: scale(0); opacity: 0; }
+  50%  { transform: scale(1.3); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes tf-slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes tf-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes tf-glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(22,119,255,0.2); }
+  50%      { box-shadow: 0 0 12px rgba(22,119,255,0.4); }
+}
+
+@keyframes tf-stagger-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ——— Page Transition — safe: only triggers on new mount (key change), never on Dropdown close ——— */
+.page-enter, .page-enter-up {
+  animation: tf-fade-in 0.22s var(--ease-out) both;
+}
+
+/* Staggered children entrance — cards/rows appear one by one */
+.page-enter .ant-card,
+.page-enter .ant-table-tbody > tr {
+  opacity: 0;
+  animation: tf-stagger-fade-in 0.3s var(--ease-out) both;
+}
+.page-enter .ant-card:nth-child(1),
+.page-enter .ant-table-tbody > tr:nth-child(1) { animation-delay: 0.04s; }
+.page-enter .ant-card:nth-child(2),
+.page-enter .ant-table-tbody > tr:nth-child(2) { animation-delay: 0.08s; }
+.page-enter .ant-card:nth-child(3),
+.page-enter .ant-table-tbody > tr:nth-child(3) { animation-delay: 0.12s; }
+.page-enter .ant-card:nth-child(4),
+.page-enter .ant-table-tbody > tr:nth-child(4) { animation-delay: 0.16s; }
+.page-enter .ant-card:nth-child(5),
+.page-enter .ant-table-tbody > tr:nth-child(5) { animation-delay: 0.20s; }
+.page-enter .ant-card:nth-child(6),
+.page-enter .ant-table-tbody > tr:nth-child(6) { animation-delay: 0.24s; }
+
+/* ——— List Item Staggered Entrance ——— */
+.list-item-enter {
+  animation: tf-stagger-fade-in 0.3s var(--ease-out) both;
+}
+
+/* ——— Button micro-interactions ——— */
+.ant-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-fast) !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ant-btn:active:not(.ant-btn-loading) {
+  transform: scale(0.97);
+}
+
+.ant-btn-primary:active {
+  box-shadow: 0 1px 4px rgba(22,119,255,0.2);
+}
+
+/* ——— Input focus enhancement ——— */
+.ant-input-affix-wrapper-focused,
+.ant-input:focus,
+.ant-picker-focused,
+.ant-select-focused .ant-select-selector {
+  box-shadow: 0 0 0 2px rgba(22,119,255,0.12), var(--shadow-glow) !important;
+  border-color: #1677ff !important;
+}
+
+/* ——— Card entry animation ——— */
+/* Only animate cards inside page-enter (stagger). Cards outside don't animate. */
+.page-enter .ant-card {
+  animation: tf-fade-in-up 0.35s var(--ease-out) both;
+}
+
+/* ——— Enhanced hover card ——— */
+.ant-card-hoverable:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--shadow-xl) !important;
+  border-color: rgba(22,119,255,0.12) !important;
+}
+
+/* ——— Table row micro-interaction ——— */
+.ant-table-tbody > tr {
+  transition: background var(--transition-fast) !important;
+}
+
+.ant-table-tbody > tr > td {
+  transition: background var(--transition-fast), box-shadow var(--transition-fast) !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(22,119,255,0.04) !important;
+}
+
+.ant-table-tbody > tr:active > td {
+  background: rgba(22,119,255,0.08) !important;
+}
+
+/* ——— Drawer/Modal enhanced entrance ——— */
+.ant-drawer-content-wrapper {
+  animation: tf-slide-in-right 0.25s var(--ease-out) both;
+}
+
+.ant-modal-wrap {
+  animation: tf-scale-in 0.2s var(--ease-out) both;
+}
+
+/* ——— Tag micro-interaction ——— */
+.ant-tag {
+  transition: all var(--transition-fast) !important;
+  cursor: default;
+}
+
+.ant-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ——— Progress glow ——— */
+.ant-progress-bg {
+  transition: width 0.6s var(--ease-out) !important;
+}
+
+/* ——— Notification toast enhancement ——— */
+.ant-message-notice {
+  animation: tf-slide-in-right 0.25s var(--ease-out) both;
+}
+
+.ant-message-notice .ant-message-notice-content {
+  backdrop-filter: blur(16px);
+  background: var(--acrylic-bg) !important;
+  border: 1px solid var(--acrylic-border);
+  box-shadow: var(--shadow-lg) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* ——— Statistic value animation ——— */
+.ant-statistic-content {
+  transition: all 0.3s var(--ease-out);
+}
+
+/* ——— Segmented item interaction ——— */
+.ant-segmented-item {
+  transition: all var(--transition-fast) !important;
+  cursor: pointer;
+}
+
+.ant-segmented-item:active {
+  transform: scale(0.96);
+}
+
+/* ——— Spin enhancement ——— */
+.ant-spin-dot {
+  animation-duration: 0.8s !important;
+}
+
+/* ——— Switch micro-interaction ——— */
+.ant-switch {
+  transition: all 0.2s var(--ease-out) !important;
+}
+
+.ant-switch:active:not(.ant-switch-disabled) {
+  transform: scale(0.92);
+}
+
+/* ============================================
+   ✨ 列表交互 — Enhanced List Animations
+   ============================================ */
+.tf-list-enter {
+  animation: tf-fade-in 0.25s var(--ease-out) both;
+}
+
+.tf-list-item {
+  animation: tf-stagger-fade-in 0.3s var(--ease-out) both;
+}
+
+.tf-list-item:nth-child(1)  { animation-delay: 0.00s; }
+.tf-list-item:nth-child(2)  { animation-delay: 0.03s; }
+.tf-list-item:nth-child(3)  { animation-delay: 0.06s; }
+.tf-list-item:nth-child(4)  { animation-delay: 0.09s; }
+.tf-list-item:nth-child(5)  { animation-delay: 0.12s; }
+.tf-list-item:nth-child(6)  { animation-delay: 0.15s; }
+.tf-list-item:nth-child(7)  { animation-delay: 0.18s; }
+.tf-list-item:nth-child(8)  { animation-delay: 0.21s; }
+.tf-list-item:nth-child(9)  { animation-delay: 0.24s; }
+.tf-list-item:nth-child(10) { animation-delay: 0.27s; }
+
+/* ============================================
+   ✨ 拖拽视觉增强 — Drag Visual Polish
+   ============================================ */
+.tf-dragging {
+  opacity: 0.5 !important;
+  transform: rotate(2deg) scale(0.95) !important;
+  transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+.tf-drag-over {
+  background: rgba(22,119,255,0.04) !important;
+  border-color: #1677ff !important;
+  box-shadow: inset 0 0 0 2px rgba(22,119,255,0.15) !important;
+  transition: all 0.15s ease;
+}
+
+.tf-drop-zone {
+  animation: tf-pulse-ring 1.5s ease-in-out infinite;
+}
+
+/* ============================================
+   ✨ 完成庆祝 — Celebration Effects
+   ============================================ */
+.tf-check-complete {
+  animation: tf-check-pop 0.4s var(--ease-out) both;
+}
+
+/* ============================================
+   ✨ Skeleton shimmer — 增强骨架屏
+   ============================================ */
+.tf-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    var(--bg-hover) 37%,
+    var(--bg-card) 63%
+  );
+  background-size: 200% 100%;
+  animation: tf-shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   ✨ Tooltip 增强
+   ============================================ */
+.ant-tooltip {
+  animation: tf-fade-in 0.15s var(--ease-out) both;
+}
+
+.ant-tooltip-inner {
+  backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.82) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+[data-theme="dark"] .ant-tooltip-inner {
+  background: rgba(50,50,50,0.92) !important;
+}
+
+/* ============================================
+   ✨ Dropdown / Popover entrance
+   ============================================ */
+/* Dropdown: NO animation — Ant Design recreates popup on each open/close,
+   animation restart causes visible flicker. Non-controlled Dropdown manages
+   its own DOM lifecycle. */
+/* .ant-dropdown — intentionally NO animation to prevent flicker */
+
+/* Avatar trigger hover — CSS-only, no inline JS style manipulation */
+.tf-avatar-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 2px 4px 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, rgba(0,0,0,0.06));
+  transition: background 0.2s, border-color 0.2s;
+}
+.tf-avatar-trigger:hover {
+  background: #f0f5ff;
+  border-color: #1677ff;
+}
+[data-theme="dark"] .tf-avatar-trigger:hover {
+  background: rgba(22,119,255,0.12);
+  border-color: #1677ff;
+}
+
+/* Popover: NO animation — Ant Design recreates .ant-popover-content
+   on every content re-render, causing infinite flash/flicker.
+   The Popover itself already uses destroyTooltipOnHide for mount/unmount. */
+/* .ant-popover — intentionally NO animation to prevent flicker */
+
+/* ============================================
+   ✨ Badge pulse for unread
+   ============================================ */
+.tf-badge-pulse .ant-badge-dot {
+  animation: tf-pulse-ring 2s ease-in-out infinite;
+}
+
+/* ============================================
+   ✨ Tab transition
+   ============================================ */
+.ant-tabs-tab-btn {
+  transition: all var(--transition-fast) !important;
+}
+
+.ant-tabs-tab:active .ant-tabs-tab-btn {
+  transform: scale(0.96);
+}
+
+/* ============================================
+   Utility classes
+   ============================================ */
+.tf-no-animate { animation: none !important; }
+.tf-hover-lift { transition: transform var(--transition-fast), box-shadow var(--transition-fast) !important; }
+.tf-hover-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg) !important; }
+.tf-transition-all { transition: all var(--transition-base) !important; }
+.tf-cursor-pointer { cursor: pointer; }
+
+/* ============================================
+   ✨ Back Button — 返回按钮 CSS hover
+   ============================================ */
+.tf-back-btn {
+  border: 1px solid var(--border-color, #d9d9d9);
+  background: var(--bg-card, #fff);
+  border-radius: 6px;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary, #595959);
+  transition: all 0.2s var(--ease-out);
+}
+.tf-back-btn:hover {
+  background: var(--bg-hover, #f5f5f5);
+  border-color: #1677ff;
+  color: #1677ff;
+}
+.tf-back-btn:active {
+  transform: scale(0.92);
+}
+[data-theme="dark"] .tf-back-btn { background: var(--bg-input, #2a2a2a); }
+[data-theme="dark"] .tf-back-btn:hover { background: rgba(22,119,255,0.12); border-color: #4096ff; color: #4096ff; }
+
+/* ============================================
+   ✨ Floating AI FAB — hover via CSS (no inline JS)
+   ============================================ */
+.tf-fab {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1677ff 0%, #4096ff 100%);
+  box-shadow: 0 6px 24px rgba(22,119,255,0.35), 0 2px 8px rgba(22,119,255,0.25);
+  border: 2px solid transparent;
+  color: #fff; font-size: 24px;
+  transform: scale(1);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out), background 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+.tf-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 36px rgba(22,119,255,0.45), 0 4px 16px rgba(22,119,255,0.3);
+}
+.tf-fab:active {
+  transform: scale(0.96);
+}
+.tf-fab.is-open {
+  background: var(--bg-card, #fff);
+  border-color: #1677ff;
+  color: #1677ff;
+  box-shadow: var(--shadow-lg);
+}
+.tf-fab.is-open:hover {
+  transform: scale(1.04);
+  box-shadow: var(--shadow-xl);
+}
+[data-theme="dark"] .tf-fab.is-open {
+  background: var(--bg-input, #2a2a2a);
+  border-color: #4096ff;
+  color: #4096ff;
+}
+
+/* ============================================
+   ✨ Ripple Effect — 按钮点击水波纹
+   ============================================ */
+@keyframes tf-ripple {
+  to { transform: scale(2.5); opacity: 0; }
+}
+.tf-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.tf-ripple::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  background: rgba(22,119,255,0.25);
+  transform: scale(0);
+  opacity: 1;
+  pointer-events: none;
+}
+.tf-ripple:active::after {
+  animation: tf-ripple 0.4s ease-out;
+}
+
+/* ============================================
+   ✨ Focus Ring — 键盘导航聚焦环
+   ============================================ */
+:focus-visible {
+  outline: 2px solid #1677ff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.ant-menu-item:focus-visible,
+.ant-btn:focus-visible {
+  outline: 2px solid #1677ff;
+  outline-offset: 2px;
+}
+
+/* ============================================
+   ✨ Stat Card Number Counter — 数字跳动效果
+   ============================================ */
+@keyframes tf-count-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.tf-stat-number {
+  animation: tf-count-up 0.4s var(--ease-out) both;
+}
+
+/* ============================================
+   ✨ Empty State Illustration — 空状态优化
+   ============================================ */
+.ant-empty {
+  animation: tf-fade-in 0.3s var(--ease-out) both;
+}
+.ant-empty-description {
+  font-size: 13px !important;
+}
+
+/* ============================================
+   ✨ Loading Skeleton — 增强骨架屏 shimmer
+   ============================================ */
+@keyframes tf-ai-fab-pulse {
+  0%   { box-shadow: 0 6px 24px rgba(22,119,255,0.35), 0 2px 8px rgba(22,119,255,0.25); }
+  50%  { box-shadow: 0 0 0 12px rgba(22,119,255,0.15), 0 6px 24px rgba(22,119,255,0.35), 0 2px 8px rgba(22,119,255,0.25); }
+  100% { box-shadow: 0 6px 24px rgba(22,119,255,0.35), 0 2px 8px rgba(22,119,255,0.25); }
+}
+
+.tf-ai-fab-pulse {
+  animation: tf-ai-fab-pulse 2s ease-in-out 3;
+}
+
+/* ============================================
+   ✨ Layout Utility Classes — 减少内联样式
+   ============================================ */
+
+/* ——— Page Container ——— */
+.tf-page { padding: 0; }
+.tf-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.tf-page-header-title {
+  margin-bottom: 4px;
+}
+.tf-page-header-sub {
+  color: var(--text-secondary, #8c8c8c);
+  font-size: 13px;
+}
+
+/* ——— Section / Card Layout ——— */
+.tf-section { margin-bottom: 16px; }
+.tf-section-sm { margin-bottom: 12px; }
+.tf-section-lg { margin-bottom: 24px; }
+
+/* ——— Flex Utilities ——— */
+.tf-flex { display: flex; }
+.tf-flex-col { display: flex; flex-direction: column; }
+.tf-flex-center { display: flex; align-items: center; justify-content: center; }
+.tf-flex-between { display: flex; align-items: center; justify-content: space-between; }
+.tf-flex-start { display: flex; align-items: flex-start; }
+.tf-flex-wrap { flex-wrap: wrap; }
+.tf-gap-4 { gap: 4px; }
+.tf-gap-8 { gap: 8px; }
+.tf-gap-12 { gap: 12px; }
+.tf-gap-16 { gap: 16px; }
+.tf-gap-20 { gap: 20px; }
+
+/* ——— Grid ——— */
+.tf-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tf-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.tf-grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+
+/* ——— Text ——— */
+.tf-text-xs { font-size: 11px; }
+.tf-text-sm { font-size: 12px; }
+.tf-text-md { font-size: 13px; }
+.tf-text-lg { font-size: 16px; }
+.tf-text-xl { font-size: 20px; }
+.tf-text-2xl { font-size: 24px; }
+.tf-text-muted { color: var(--text-secondary, #8c8c8c); }
+.tf-text-primary { color: var(--text-primary, #1f1f1f); }
+.tf-text-center { text-align: center; }
+.tf-text-bold { font-weight: 600; }
+.tf-text-mono { font-family: 'SF Mono', Consolas, monospace; }
+.tf-text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tf-text-pre { white-space: pre-wrap; word-break: break-word; }
+
+/* ——— Spacing ——— */
+.tf-m-0 { margin: 0; }
+.tf-mt-4 { margin-top: 4px; }
+.tf-mt-8 { margin-top: 8px; }
+.tf-mt-12 { margin-top: 12px; }
+.tf-mt-16 { margin-top: 16px; }
+.tf-mt-20 { margin-top: 20px; }
+.tf-mt-24 { margin-top: 24px; }
+.tf-mb-4 { margin-bottom: 4px; }
+.tf-mb-8 { margin-bottom: 8px; }
+.tf-mb-12 { margin-bottom: 12px; }
+.tf-mb-16 { margin-bottom: 16px; }
+.tf-ml-8 { margin-left: 8px; }
+.tf-mr-8 { margin-right: 8px; }
+.tf-p-8 { padding: 8px; }
+.tf-p-12 { padding: 12px; }
+.tf-p-16 { padding: 16px; }
+.tf-p-20 { padding: 20px; }
+.tf-p-24 { padding: 24px; }
+
+/* ——— Border & Radius ——— */
+.tf-border { border: 1px solid var(--border-color, rgba(0,0,0,0.06)); }
+.tf-border-left-red { border-left: 3px solid #ff4d4f; }
+.tf-border-left-blue { border-left: 3px solid #1677ff; }
+.tf-border-left-orange { border-left: 3px solid #faad14; }
+.tf-border-left-green { border-left: 3px solid #52c41a; }
+.tf-border-left-purple { border-left: 3px solid #722ed1; }
+.tf-rounded { border-radius: var(--radius-md, 8px); }
+.tf-rounded-sm { border-radius: var(--radius-sm, 2px); }
+.tf-rounded-lg { border-radius: var(--radius-lg, 12px); }
+.tf-rounded-full { border-radius: 9999px; }
+
+/* ——— Width/Height ——— */
+.tf-w-full { width: 100%; }
+.tf-h-full { height: 100%; }
+.tf-min-h-80 { min-height: 80px; }
+.tf-min-h-200 { min-height: 200px; }
+.tf-min-h-300 { min-height: 300px; }
+
+/* ——— Overflow ——— */
+.tf-overflow-auto { overflow: auto; }
+.tf-overflow-hidden { overflow: hidden; }
+.tf-overflow-y-auto { overflow-y: auto; }
+
+/* ——— Position ——— */
+.tf-relative { position: relative; }
+.tf-absolute { position: absolute; }
+.tf-sticky { position: sticky; top: 0; z-index: 10; }
+
+/* ——— Z-index ——— */
+.tf-z-10 { z-index: 10; }
+.tf-z-100 { z-index: 100; }
+
+/* ——— Shadow ——— */
+.tf-shadow-sm { box-shadow: var(--shadow-sm); }
+.tf-shadow-md { box-shadow: var(--shadow-md); }
+.tf-shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* ——— Cursor ——— */
+.tf-pointer { cursor: pointer; }
+.tf-not-allowed { cursor: not-allowed; }
+
+/* ——— Section Header (common pattern across pages) ——— */
+.tf-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color, rgba(0,0,0,0.06));
+  flex-shrink: 0;
+}
+.tf-section-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #1f1f1f);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ——— Detail Panel ——— */
+.tf-detail-panel {
+  padding: 24px;
+  overflow-y: auto;
+  height: 100%;
+}
+.tf-detail-field {
+  margin-bottom: 16px;
+}
+.tf-detail-label {
+  font-size: 12px;
+  color: var(--text-secondary, #8c8c8c);
+  margin-bottom: 4px;
+}
+.tf-detail-value {
+  font-size: 14px;
+  color: var(--text-primary, #1f1f1f);
+  word-break: break-word;
+}
+
+/* ——— Empty State ——— */
+.tf-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  min-height: 200px;
+  color: var(--text-secondary, #8c8c8c);
+}
+
+/* ——— Badge Row ——— */
+.tf-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ——— Gradient Backgrounds ——— */
+.tf-gradient-blue { background: linear-gradient(135deg, #1677ff, #4096ff); }
+.tf-gradient-green { background: linear-gradient(135deg, #52c41a, #73d13d); }
+.tf-gradient-orange { background: linear-gradient(135deg, #fa8c16, #ffa940); }
+.tf-gradient-red { background: linear-gradient(135deg, #ff4d4f, #ff7875); }
+.tf-gradient-purple { background: linear-gradient(135deg, #722ed1, #9254de); }
+
+/* ——— Scrollable Container ——— */
+.tf-scroll {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+.tf-scroll::-webkit-scrollbar { width: 4px; }
+.tf-scroll::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.2); border-radius: 10px; }
+
+/* ——— Toolbar ——— */
+.tf-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 12px 0;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-color, rgba(0,0,0,0.06));
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}

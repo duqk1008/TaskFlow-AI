@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "TaskFlow-AI",
+    "slug": "taskflow-ai",
+    "version": "1.8.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#1677ff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.taskflow.ai.mobile"
+    },
+    "android": {
+      "package": "com.taskflow.ai.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#1677ff"
+      },
+      "permissions": [
+        "RECORD_AUDIO",
+        "INTERNET",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-sqlite"
+    ]
+  }
+}

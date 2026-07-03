@@ -1,0 +1,72 @@
+appId: com.taskflow-ai.desktop
+productName: TaskFlow-AI
+copyright: Copyright © 2026 duqk (411933120@qq.com)
+directories:
+  output: release
+  buildResources: resources
+
+files:
+  - dist/**/*
+  - package.json
+  - node_modules/**/*
+
+asar: true
+
+# sql.js is pure JavaScript/WASM — no native modules to rebuild
+npmRebuild: false
+
+# No asarUnpack needed — sql.js has no native dependencies
+asarUnpack: []
+
+# sql.js WASM embedded as base64 in wasm-binary.ts — no extra resources needed
+# Copy icon.png to app resources directory for system tray icon
+extraResources:
+  - from: resources
+    to: .
+    filter:
+      - icon.png
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  icon: resources/icon.png
+  category: public.app-category.productivity
+  artifactName: "TaskFlow-AI-${version}-mac-${arch}.${ext}"
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+  window:
+    width: 540
+    height: 380
+  title: "TaskFlow-AI ${version}"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.png
+  artifactName: "TaskFlow-AI-${version}-Setup.${ext}"
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerHeaderIcon: resources/icon.png
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TaskFlow-AI
+  runAfterFinish: true
